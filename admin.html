@@ -66,6 +66,7 @@
             text-align: center; 
             font-size: 13px; 
             font-weight: 600; 
+            line-height: 1.6;
         }
         .stats-box span { color: #38bdf8; font-weight: 800; }
 
@@ -114,11 +115,12 @@
         .btn-phantom { background: linear-gradient(135deg, #3b82f6, #2563eb); color: #fff; }
         .btn-novax { background: linear-gradient(135deg, #10b981, #059669); color: #fff; }
         .btn-zytron { background: linear-gradient(135deg, #8b5cf6, #7c3aed); color: #fff; }
+        .btn-rezzx { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; }
         
-        /* Nút xóa màu đỏ */
         .btn-del-phantom { background: rgba(59, 130, 246, 0.2); border: 1px solid #3b82f6; color: #93c5fd; }
         .btn-del-novax { background: rgba(16, 185, 129, 0.2); border: 1px solid #10b981; color: #6ee7b7; }
         .btn-del-zytron { background: rgba(139, 92, 246, 0.2); border: 1px solid #8b5cf6; color: #c4b5fd; }
+        .btn-del-rezzx { background: rgba(245, 158, 11, 0.2); border: 1px solid #f59e0b; color: #fcd34d; }
 
         .divider {
             border: 0;
@@ -172,6 +174,9 @@
             <button class="btn-zytron" onclick="addKeys('zytron')">
                 <i class="fa-solid fa-bolt"></i> Nạp Key Zytron (1 Day)
             </button>
+            <button class="btn-rezzx" onclick="addKeys('rezzx')">
+                <i class="fa-solid fa-fire"></i> Nạp Key Rezzx
+            </button>
         </div>
 
         <hr class="divider">
@@ -191,6 +196,9 @@
             <button class="btn-del-zytron" onclick="removeRecentKeys('zytron')">
                 <i class="fa-solid fa-trash"></i> Xóa bớt kho Zytron gần nhất
             </button>
+            <button class="btn-del-rezzx" onclick="removeRecentKeys('rezzx')">
+                <i class="fa-solid fa-trash"></i> Xóa bớt kho Rezzx gần nhất
+            </button>
         </div>
 
         <a href="https://toiyeumeban.site" class="back-home">
@@ -201,13 +209,21 @@
     <script>
         const BACKEND_URL = "https://tuanq.onrender.com";
 
+        const addEndpoints = {
+            phantom: '/api/admin/add-keys',
+            novax: '/api/admin/add-novax-keys',
+            zytron: '/api/admin/add-zytron-keys',
+            rezzx: '/api/admin/add-rezzx-keys'
+        };
+
         async function loadStats() {
             try {
                 const res = await fetch(`${BACKEND_URL}/api/admin/stats`);
                 const data = await res.json();
                 if (data.success) {
                     document.getElementById('statsBox').innerHTML = 
-                        `📦 Phantom: <span>${data.totalKeys}</span> | 🛡️ Novax: <span>${data.totalNovaxKeys}</span> | ⚡ Zytron: <span>${data.totalZytronKeys || 0}</span>`;
+                        `📦 Phantom: <span>${data.totalKeys ?? 0}</span> | 🛡️ Novax: <span>${data.totalNovaxKeys ?? 0}</span><br>` +
+                        `⚡ Zytron: <span>${data.totalZytronKeys ?? 0}</span> | 🔥 Rezzx: <span>${data.totalRezzxKeys ?? 0}</span>`;
                 }
             } catch (e) {
                 document.getElementById('statsBox').innerText = "❌ Không thể kết nối tới máy chủ!";
@@ -222,9 +238,7 @@
             if (!pass) return alert("Vui lòng nhập mật khẩu admin!");
             if (keys.length === 0) return alert("Vui lòng nhập ít nhất một dòng key!");
 
-            let endpoint = '/api/admin/add-keys';
-            if (type === 'novax') endpoint = '/api/admin/add-novax-keys';
-            if (type === 'zytron') endpoint = '/api/admin/add-zytron-keys';
+            const endpoint = addEndpoints[type] || addEndpoints.phantom;
 
             try {
                 const res = await fetch(`${BACKEND_URL}${endpoint}`, {
