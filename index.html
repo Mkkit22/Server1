@@ -129,7 +129,7 @@
             width: 100%; max-width: 460px; background: #131b2e;
             border-top: 1px solid rgba(255, 255, 255, 0.15); border-radius: 26px 26px 0 0;
             padding: 16px 20px 30px; box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.6);
-            animation: slideUp 0.25s ease;
+            animation: slideUp 0.25s ease; max-height: 85vh; overflow-y: auto;
         }
         .sheet-handle { width: 42px; height: 4px; background: rgba(255, 255, 255, 0.2); border-radius: 4px; margin: 0 auto 16px; }
         .sheet-title { text-align: center; font-size: 14px; font-weight: 800; color: #fff; margin-bottom: 14px; display: flex; align-items: center; justify-content: center; gap: 8px; }
@@ -235,7 +235,7 @@
                 <div class="sheet-item selected" data-name="phantom aimhack" onclick="selectCategory('phantom')">
                     <div class="sheet-item-left">
                         <img class="cat-img-box" src="https://i.ibb.co/6cWtQPyH/IMG-20261117-175218-954.jpg" alt="Phantom">
-                        <span>Phantom & AimHack</span>
+                        <span>Phantom</span>
                     </div>
                     <i class="fa-solid fa-chevron-right"></i>
                 </div>
@@ -255,6 +255,14 @@
                     </div>
                     <i class="fa-solid fa-chevron-right"></i>
                 </div>
+
+                <div class="sheet-item" data-name="rezzx" onclick="selectCategory('rezzx')">
+                    <div class="sheet-item-left">
+                        <img class="cat-img-box" src="https://i.ibb.co/TxMzDtbB/1795783038455.png" alt="Rezzx">
+                        <span>Rezzx</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </div>
             </div>
         </div>
     </div>
@@ -268,8 +276,43 @@
     <script>
         const BACKEND_URL = "https://tuanq.onrender.com";
         let currentMode = 'phantom';
-        let stockData = { phantom: '...', novax: '...', zytron: '...' };
+        let stockData = { phantom: '...', novax: '...', zytron: '...', rezzx: '...' };
         const completedTasks = { 1: false, 2: false, 3: false };
+
+        const categoryConfig = {
+            phantom: {
+                img: 'https://i.ibb.co/6cWtQPyH/IMG-20261117-175218-954.jpg',
+                name: 'Phantom',
+                title: 'PHANTOM',
+                duration: 'GÓI 1 GIỜ (1H)',
+                endpoint: '/api/start',
+                stockKey: 'phantom'
+            },
+            novax: {
+                img: 'https://i.ibb.co/j91JVCSn/logo.png',
+                name: 'NovaX Client',
+                title: 'NOVAX CLIENT',
+                duration: 'GÓI RANDOM (9H - 30D)',
+                endpoint: '/api/start-novax',
+                stockKey: 'novax'
+            },
+            zytron: {
+                img: 'https://miniapp.huutien.store/dung299_bot1/uploads/categories/admin_20261117_065949_64e1563104.jpg',
+                name: 'Zytron',
+                title: 'ZYTRON CLIENT',
+                duration: 'GÓI RANDOM(1D-30D)',
+                endpoint: '/api/start-zytron',
+                stockKey: 'zytron'
+            },
+            rezzx: {
+                img: 'https://i.ibb.co/TxMzDtbB/1795783038455.png',
+                name: 'Rezzx',
+                title: 'REZZX',
+                duration: 'GÓI 1GIỜ (1H)',
+                endpoint: '/api/start-rezzx',
+                stockKey: 'rezzx'
+            }
+        };
 
         async function loadStockStats() {
             try {
@@ -279,12 +322,14 @@
                     stockData.phantom = data.totalKeys ?? 0;
                     stockData.novax = data.totalNovaxKeys ?? 0;
                     stockData.zytron = data.totalZytronKeys ?? 0;
+                    stockData.rezzx = data.totalRezzxKeys ?? 0;
                     updateProductUI();
                 }
             } catch (e) {
                 stockData.phantom = "0";
                 stockData.novax = "0";
                 stockData.zytron = "0";
+                stockData.rezzx = "0";
                 updateProductUI();
             }
         }
@@ -308,43 +353,25 @@
 
         function selectCategory(mode) {
             currentMode = mode;
+            const modes = ['phantom', 'novax', 'zytron', 'rezzx'];
             const items = document.querySelectorAll('.sheet-item');
-            items[0].classList.toggle('selected', mode === 'phantom');
-            items[1].classList.toggle('selected', mode === 'novax');
-            items[2].classList.toggle('selected', mode === 'zytron');
+            items.forEach((item, idx) => {
+                item.classList.toggle('selected', modes[idx] === mode);
+            });
 
-            const imgBox = document.getElementById('activeCatImg');
-            const nameText = document.getElementById('activeCatName');
-
-            if (mode === 'phantom') {
-                imgBox.src = 'https://i.ibb.co/6cWtQPyH/IMG-20261117-175218-954.jpg';
-                nameText.innerText = 'Phantom & AimHack';
-            } else if (mode === 'novax') {
-                imgBox.src = 'https://i.ibb.co/j91JVCSn/logo.png';
-                nameText.innerText = 'NovaX Client';
-            } else {
-                imgBox.src = 'https://miniapp.huutien.store/dung299_bot1/uploads/categories/admin_20261117_065949_64e1563104.jpg';
-                nameText.innerText = 'Zytron';
-            }
+            const cfg = categoryConfig[mode];
+            document.getElementById('activeCatImg').src = cfg.img;
+            document.getElementById('activeCatName').innerText = cfg.name;
 
             updateProductUI();
             closeCategoryModal();
         }
 
         function updateProductUI() {
-            if (currentMode === 'phantom') {
-                document.getElementById('prodSectionTitle').innerText = 'PHANTOM & AIMHACK';
-                document.getElementById('prodDurationText').innerText = 'GÓI 1 GIỜ (1H)';
-                document.getElementById('prodStockCount').innerText = `${stockData.phantom} key`;
-            } else if (currentMode === 'novax') {
-                document.getElementById('prodSectionTitle').innerText = 'NOVAX CLIENT';
-                document.getElementById('prodDurationText').innerText = 'GÓI RANDOM (9H - 30D)';
-                document.getElementById('prodStockCount').innerText = `${stockData.novax} key`;
-            } else {
-                document.getElementById('prodSectionTitle').innerText = 'ZYTRON CLIENT';
-                document.getElementById('prodDurationText').innerText = 'GÓI RANDOM (1D-30D)';
-                document.getElementById('prodStockCount').innerText = `${stockData.zytron} key`;
-            }
+            const cfg = categoryConfig[currentMode];
+            document.getElementById('prodSectionTitle').innerText = cfg.title;
+            document.getElementById('prodDurationText').innerText = cfg.duration;
+            document.getElementById('prodStockCount').innerText = `${stockData[cfg.stockKey]} key`;
         }
 
         function completeTask(id) {
@@ -360,10 +387,7 @@
         }
 
         async function startGetKey() {
-            let endpoint = '/api/start';
-            if (currentMode === 'novax') endpoint = '/api/start-novax';
-            if (currentMode === 'zytron') endpoint = '/api/start-zytron';
-
+            const endpoint = categoryConfig[currentMode].endpoint;
             try {
                 const res = await fetch(`${BACKEND_URL}${endpoint}`);
                 const data = await res.json();
