@@ -8,79 +8,87 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         * { box-sizing: border-box; }
-        body { 
-            margin: 0; 
-            min-height: 100vh; 
-            background: #0b1120; 
-            color: #fff; 
-            font-family: 'Plus Jakarta Sans', sans-serif; 
-            display: flex; 
-            justify-content: center; 
-            align-items: center; 
-            padding: 20px; 
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #0b1120;
+            color: #fff;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
         }
-        .bg { 
-            position: fixed; 
-            inset: 0; 
-            z-index: -1; 
-            background: radial-gradient(circle at 15% 15%, rgba(16, 185, 129, 0.25), transparent 45%), 
-                        radial-gradient(circle at 85% 85%, rgba(59, 130, 246, 0.25), transparent 45%), 
-                        linear-gradient(rgba(10, 18, 32, 0.72), rgba(6, 12, 24, 0.88)), 
-                        url("https://i.ibb.co/rRMZMk9h/file-0000000029f48211938a2a560fb9149c.png") center/cover no-repeat; 
+        .bg {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background: radial-gradient(circle at 15% 15%, rgba(16, 185, 129, 0.25), transparent 45%),
+                        radial-gradient(circle at 85% 85%, rgba(59, 130, 246, 0.25), transparent 45%),
+                        linear-gradient(rgba(10, 18, 32, 0.72), rgba(6, 12, 24, 0.88)),
+                        url("https://i.ibb.co/rRMZMk9h/file-0000000029f48211938a2a560fb9149c.png") center/cover no-repeat;
         }
 
-        .admin-card { 
-            width: 100%; 
-            max-width: 480px; 
-            background: rgba(255, 255, 255, 0.04); 
-            backdrop-filter: blur(25px); 
-            -webkit-backdrop-filter: blur(25px); 
-            border: 1px solid rgba(255, 255, 255, 0.12); 
-            border-radius: 26px; 
-            padding: 28px; 
-            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5); 
+        .admin-card {
+            width: 100%;
+            max-width: 480px;
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 26px;
+            padding: 28px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
         }
 
         .admin-header {
             text-align: center;
             margin-bottom: 18px;
         }
-        .admin-header h2 { 
-            margin: 0 0 6px; 
-            color: #34d399; 
-            font-size: 22px; 
-            font-weight: 800; 
+        .admin-header h2 {
+            margin: 0 0 6px;
+            color: #34d399;
+            font-size: 22px;
+            font-weight: 800;
         }
-        .admin-header p { 
-            margin: 0; 
-            color: #94a3b8; 
-            font-size: 13px; 
+        .admin-header p {
+            margin: 0;
+            color: #94a3b8;
+            font-size: 13px;
         }
 
-        .stats-box { 
-            background: rgba(15, 23, 42, 0.65); 
-            border: 1px solid rgba(255, 255, 255, 0.1); 
-            padding: 14px; 
-            border-radius: 16px; 
-            margin-bottom: 18px; 
-            text-align: center; 
-            font-size: 13px; 
-            font-weight: 600; 
-            line-height: 1.6;
+        .stats-box {
+            background: rgba(15, 23, 42, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 14px;
+            border-radius: 16px;
+            margin-bottom: 18px;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 600;
+            line-height: 1.65;
         }
         .stats-box span { color: #38bdf8; font-weight: 800; }
 
         .form-group { margin-bottom: 15px; }
         label { display: block; margin-bottom: 6px; font-size: 12px; font-weight: 700; color: #cbd5e1; text-transform: uppercase; letter-spacing: 0.5px; }
-        
-        input, textarea { 
-            width: 100%; 
-            padding: 12px 16px; 
-            background: rgba(15, 23, 42, 0.75); 
-            border: 1px solid rgba(255, 255, 255, 0.15); 
-            border-radius: 14px; 
-            color: #fff; 
-            font-size: 14px; 
+
+        .row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        .row-2 .form-group { margin-bottom: 0; }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(15, 23, 42, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 14px;
+            color: #fff;
+            font-size: 14px;
             font-family: inherit;
             outline: none;
             transition: 0.2s;
@@ -95,19 +103,19 @@
             margin-top: 10px;
         }
 
-        button { 
-            width: 100%; 
-            padding: 12px; 
-            border: none; 
-            border-radius: 14px; 
-            font-weight: 800; 
-            cursor: pointer; 
-            font-size: 13px; 
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            font-size: 13px;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 8px;
-            transition: 0.2s; 
+            transition: 0.2s;
             box-shadow: 0 4px 15px rgba(0,0,0,0.2);
         }
         button:hover { transform: translateY(-2px); opacity: 0.92; }
@@ -116,7 +124,8 @@
         .btn-novax { background: linear-gradient(135deg, #10b981, #059669); color: #fff; }
         .btn-zytron { background: linear-gradient(135deg, #8b5cf6, #7c3aed); color: #fff; }
         .btn-rezzx { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; }
-        
+        .btn-points { background: linear-gradient(135deg, #ec4899, #db2777); color: #fff; }
+
         .btn-del-phantom { background: rgba(59, 130, 246, 0.2); border: 1px solid #3b82f6; color: #93c5fd; }
         .btn-del-novax { background: rgba(16, 185, 129, 0.2); border: 1px solid #10b981; color: #6ee7b7; }
         .btn-del-zytron { background: rgba(139, 92, 246, 0.2); border: 1px solid #8b5cf6; color: #c4b5fd; }
@@ -127,6 +136,19 @@
             height: 1px;
             background: rgba(255, 255, 255, 0.1);
             margin: 20px 0;
+        }
+
+        .key-result-box {
+            margin-top: 12px;
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(236, 72, 153, 0.45);
+            border-radius: 14px;
+            padding: 12px;
+            font-size: 12.5px;
+            line-height: 1.6;
+            color: #f9a8d4;
+            white-space: pre-wrap;
+            word-break: break-all;
         }
 
         .back-home {
@@ -147,9 +169,9 @@
     <div class="admin-card">
         <div class="admin-header">
             <h2>⚡ QUẢN TRỊ HỆ THỐNG</h2>
-            <p>Nạp và quản lý kho key tự động</p>
+            <p>Nạp, tạo key point và quản lý kho key tự động</p>
         </div>
-        
+
         <div class="stats-box" id="statsBox">
             <i class="fa-solid fa-spinner fa-spin"></i> Đang tải thông tin kho...
         </div>
@@ -182,6 +204,33 @@
         <hr class="divider">
 
         <div class="form-group">
+            <label style="color: #f472b6;"><i class="fa-solid fa-coins"></i> Tạo Key Point Tùy Chỉnh (Web Shader):</label>
+            <div class="row-2">
+                <div class="form-group">
+                    <label for="pointAmountInput">Số Point mỗi key:</label>
+                    <input type="number" id="pointAmountInput" value="10" min="1" placeholder="VD: 1, 5, 10, 50">
+                </div>
+                <div class="form-group">
+                    <label for="pointKeyCountInput">Số lượng key:</label>
+                    <input type="number" id="pointKeyCountInput" value="1" min="1" max="200" placeholder="VD: 1">
+                </div>
+            </div>
+        </div>
+
+        <div class="btn-group">
+            <button class="btn-points" onclick="createPointKeys()">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> Tạo Key Point Ngay
+            </button>
+            <button class="btn-del-zytron" onclick="copyPointKeys()">
+                <i class="fa-regular fa-copy"></i> Sao chép Key Point vừa tạo
+            </button>
+        </div>
+
+        <div id="pointKeyResult" class="key-result-box" style="display: none;"></div>
+
+        <hr class="divider">
+
+        <div class="form-group">
             <label style="color: #f87171;"><i class="fa-solid fa-trash-arrow-up"></i> Xóa Nhầm Key Gần Nhất:</label>
             <input type="number" id="removeCountInput" placeholder="Nhập số lượng key muốn xóa (vd: 24)..." min="1">
         </div>
@@ -208,6 +257,7 @@
 
     <script>
         const BACKEND_URL = "https://tuanq.onrender.com";
+        let latestCreatedPointKeys = [];
 
         const addEndpoints = {
             phantom: '/api/admin/add-keys',
@@ -221,9 +271,10 @@
                 const res = await fetch(`${BACKEND_URL}/api/admin/stats`);
                 const data = await res.json();
                 if (data.success) {
-                    document.getElementById('statsBox').innerHTML = 
+                    document.getElementById('statsBox').innerHTML =
                         `📦 Phantom: <span>${data.totalKeys ?? 0}</span> | 🛡️ Novax: <span>${data.totalNovaxKeys ?? 0}</span><br>` +
-                        `⚡ Zytron: <span>${data.totalZytronKeys ?? 0}</span> | 🔥 Rezzx: <span>${data.totalRezzxKeys ?? 0}</span>`;
+                        `⚡ Zytron: <span>${data.totalZytronKeys ?? 0}</span> | 🔥 Rezzx: <span>${data.totalRezzxKeys ?? 0}</span><br>` +
+                        `✨ Key Shader: <span>${data.activeShaderKeys ?? 0}</span> | 👤 User GG: <span>${data.totalShaderUsers ?? 0}</span>`;
                 }
             } catch (e) {
                 document.getElementById('statsBox').innerText = "❌ Không thể kết nối tới máy chủ!";
@@ -247,7 +298,7 @@
                     body: JSON.stringify({ pass, keys })
                 });
                 const data = await res.json();
-                alert(data.message);
+                alert(data.message || 'Có lỗi xảy ra, vui lòng thử lại!');
                 if (data.success) {
                     document.getElementById('keyInput').value = '';
                     loadStats();
@@ -255,6 +306,76 @@
             } catch (e) {
                 alert("Lỗi kết nối tới máy chủ!");
             }
+        }
+
+        async function createPointKeys() {
+            const pass = document.getElementById('adminPass').value;
+            const points = parseInt(document.getElementById('pointAmountInput').value, 10);
+            const count = parseInt(document.getElementById('pointKeyCountInput').value, 10) || 1;
+            const rawText = document.getElementById('keyInput').value;
+            const customKeys = rawText.split('\n').map(k => k.trim()).filter(k => k.length > 0);
+
+            if (!pass) return alert("Vui lòng nhập mật khẩu admin!");
+            if (isNaN(points) || points <= 0) return alert("Vui lòng nhập số point lớn hơn 0!");
+
+            const payload = { pass, points, count };
+            if (customKeys.length > 0) {
+                payload.customKeys = customKeys;
+            }
+
+            try {
+                const res = await fetch(`${BACKEND_URL}/api/admin/create-shader-keys`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                alert(data.message || 'Có lỗi xảy ra, vui lòng thử lại!');
+                if (data.success) {
+                    latestCreatedPointKeys = data.keys || [];
+                    const box = document.getElementById('pointKeyResult');
+                    box.style.display = 'block';
+                    box.textContent = `Key (${points} point/key):
+${latestCreatedPointKeys.join('\n')}`;
+                    if (customKeys.length > 0) {
+                        document.getElementById('keyInput').value = '';
+                    }
+                    loadStats();
+                }
+            } catch (e) {
+                alert("Lỗi kết nối tới máy chủ!");
+            }
+        }
+
+        function copyText(text) {
+            if (navigator.clipboard && window.isSecureContext) {
+                return navigator.clipboard.writeText(text);
+            }
+            return new Promise((resolve, reject) => {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                try { document.execCommand('copy') ? resolve() : reject(); }
+                catch (e) { reject(e); }
+                finally { document.body.removeChild(ta); }
+            });
+        }
+
+        function copyPointKeys() {
+            if (!latestCreatedPointKeys.length) {
+                return alert("Chưa có key point nào được tạo để sao chép!");
+            }
+            copyText(latestCreatedPointKeys.join('\n'))
+                .then(() => alert(`Đã sao chép ${latestCreatedPointKeys.length} key point!`))
+                .catch(() => {
+                    const box = document.getElementById('pointKeyResult');
+                    box.style.display = 'block';
+                    box.textContent = latestCreatedPointKeys.join('\n');
+                    alert("Trình duyệt chặn sao chép tự động. Key đã hiện bên dưới, bạn bôi đen và copy tay nhé!");
+                });
         }
 
         async function removeRecentKeys(type) {
@@ -273,7 +394,7 @@
                     body: JSON.stringify({ pass, count, type })
                 });
                 const data = await res.json();
-                alert(data.message);
+                alert(data.message || 'Có lỗi xảy ra, vui lòng thử lại!');
                 if (data.success) {
                     document.getElementById('removeCountInput').value = '';
                     loadStats();
