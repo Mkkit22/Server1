@@ -122,9 +122,10 @@
         .sheet-item-left span:last-child { overflow: hidden; text-overflow: ellipsis; }
         .sheet-item i.fa-chevron-right { color: #94a3b8; font-size: 13px; }
 
-        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 100; border-top: 1px solid var(--glass-rim); display: flex; justify-content: space-around; padding: 9px 6px calc(9px + env(safe-area-inset-bottom)); gap: 6px; }
-        .nav-item { display: flex; flex-direction: column; align-items: center; justify-content: center; color: #94a3b8; text-decoration: none; font-size: 10px; font-weight: 700; gap: 4px; cursor: pointer; text-align: center; min-width: 58px; padding: 7px 10px; border: 1px solid rgba(255, 255, 255, .08); border-radius: 14px; background: rgba(255, 255, 255, .04); }
-        .nav-item i { font-size: 15px; }
+        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 100; border-top: 1px solid var(--glass-rim); display: flex; align-items: stretch; padding: 9px 8px calc(9px + env(safe-area-inset-bottom)); gap: 6px; }
+        .nav-item { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #94a3b8; text-decoration: none; font-size: 10px; font-weight: 700; gap: 4px; cursor: pointer; text-align: center; padding: 7px 6px; border: 1px solid rgba(255, 255, 255, .08); border-radius: 14px; background: rgba(255, 255, 255, .04); transition: color .18s ease, background .18s ease, border-color .18s ease; }
+        .nav-item i { font-size: 15px; line-height: 1; }
+        .nav-label { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; letter-spacing: .2px; }
         .nav-item.active { color: var(--accent); background: rgba(var(--accent-rgb), .14); border-color: rgba(var(--accent-rgb), .32); }
 
         /* Nút loa nhỏ gọn góc trên bên phải */
@@ -148,6 +149,7 @@
         @media (hover:hover) and (pointer:fine) { .btn-getkey:hover, .custom-action-btn:hover, .music-toggle:hover, .sheet-item:hover, .task-btn:hover, .category-trigger:hover { transform: translate3d(0, -2px, 0); filter: brightness(1.08); } }
         @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
         @media (max-width: 360px) { .card { padding: 15px; } .badge { font-size: 9px; padding: 5px 8px; } .music-toggle { width: 40px; height: 40px; } }
+        @media (max-width: 360px) { .nav-item { font-size: 9px; padding: 7px 4px; } .nav-item i { font-size: 14px; } .bottom-nav { gap: 5px; padding-left: 6px; padding-right: 6px; } }
     </style>
 </head>
 <body class="fx-shimmer">
@@ -243,14 +245,15 @@
         </div>
     </div>
 
-    <div class="bottom-nav">
-        <a href="#" class="nav-item active"><i class="fa-solid fa-key"></i> GET KEY</a>
-        <a href="https://toiyeumeban.site" class="nav-item"><i class="fa-solid fa-address-card"></i> TRANG BIO</a>
-    </div>
+    <nav class="bottom-nav" aria-label="Điều hướng chính">
+        <a href="#" class="nav-item active" data-nav="getkey"><i class="fa-solid fa-key"></i><span class="nav-label">GET KEY</span></a>
+        <a href="https://toiyeumeban.site/bio" class="nav-item" data-nav="bio"><i class="fa-solid fa-address-card"></i><span class="nav-label">TRANG BIO</span></a>
+        <a href="https://toiyeumeban.site/shader" class="nav-item" data-nav="shader"><i class="fa-solid fa-wand-magic-sparkles"></i><span class="nav-label">SHADER</span></a>
+    </nav>
 
     <script>
         const BACKEND_URL = "https://tuanq.onrender.com";
-        const categoryConfig = [{"id":"phantom","name":"Phantom","title":"PHANTOM","duration":"GÓI 1 GIỜ (1H)","img":"https://i.ibb.co/6cWtQPyH/IMG-20261117-175218-954.jpg","endpoint":"/api/start","stockField":"totalKeys"},{"id":"point","name":"Point (Tạo Định Vị Súng)","title":"Point Tạo Định Vị Súng","duration":"3 Point","img":"https://i.ibb.co/4ZbNpbRG/1796235588001.png","endpoint":"/api/start-shader","stockField":""},{"id":"zytron","name":"Zytron","title":"ZYTRON CLIENT","duration":"GÓI RANDOM(1D-30D)","img":"https://miniapp.huutien.store/dung299_bot1/uploads/categories/admin_20261117_065949_64e1563104.jpg","endpoint":"/api/start-zytron","stockField":"totalZytronKeys"},{"id":"rezzx","name":"Rezzx","title":"REZZX","duration":"GÓI 1GIỜ (1H)","img":"https://i.ibb.co/TxMzDtbB/1795783038455.png","endpoint":"/api/start-rezzx","stockField":"totalRezzxKeys"}];
+        const categoryConfig = [{"id":"phantom","name":"Phantom","title":"PHANTOM","duration":"GÓI 1 GIỜ (1H)","img":"https://i.ibb.co/6cWtQPyH/IMG-20261117-175218-954.jpg","endpoint":"/api/start","stockField":"totalKeys"},{"id":"point","name":"Point (Tạo Định Vị Súng)","title":"Point Tạo Định Vị Súng","duration":"3 Point","img":"https://i.ibb.co/4ZbNpbRG/1796235588001.png","endpoint":"/api/start-shader","stockField":"","fixedStock":99999},{"id":"zytron","name":"Zytron","title":"ZYTRON CLIENT","duration":"GÓI RANDOM(1D-30D)","img":"https://miniapp.huutien.store/dung299_bot1/uploads/categories/admin_20261117_065949_64e1563104.jpg","endpoint":"/api/start-zytron","stockField":"totalZytronKeys"},{"id":"rezzx","name":"Rezzx","title":"REZZX","duration":"GÓI 1GIỜ (1H)","img":"https://i.ibb.co/TxMzDtbB/1795783038455.png","endpoint":"/api/start-rezzx","stockField":"totalRezzxKeys"}];
         const musicTracks = [];
         const TOTAL_TASKS = 3;
         let currentMode = "phantom";
@@ -317,8 +320,8 @@
             if (!cfg) return;
             document.getElementById('prodSectionTitle').innerText = cfg.title;
             document.getElementById('prodDurationText').innerText = cfg.duration;
-            const amount = stockData[cfg.id] ?? '—';
-            document.getElementById('prodStockCount').innerText = amount === '—' ? 'Chưa cấu hình' : `${amount} key`;
+            const amount = cfg.fixedStock != null ? cfg.fixedStock : (stockData[cfg.id] ?? '—');
+            document.getElementById('prodStockCount').innerText = cfg.fixedStock != null ? `${amount}` : (amount === '—' ? 'Chưa cấu hình' : `${amount} key`);
         }
 
         function completeTask(id) {
@@ -461,6 +464,19 @@
         document.addEventListener('keydown', unlockMusicFromGesture, true);
 
         document.addEventListener('pointerdown', (event) => { const target = event.target.closest('button, a, .category-trigger, .sheet-item'); if (!target) return; target.classList.remove('tap-feedback'); void target.offsetWidth; target.classList.add('tap-feedback'); window.setTimeout(() => target.classList.remove('tap-feedback'), 300); }, { passive: true });
+
+        // Tô sáng đúng mục của bottom nav theo đường dẫn hiện tại (/bio, /shader, còn lại là GET KEY)
+        (function markActiveNav() {
+            const tail = (location.pathname.replace(/\/+$/, '').split('/').pop() || '').toLowerCase();
+            const target = tail ? document.querySelector('.bottom-nav [data-nav="' + tail + '"]') : null;
+            if (!target) return;
+            document.querySelectorAll('.bottom-nav .nav-item').forEach(item => {
+                item.classList.remove('active');
+                item.removeAttribute('aria-current');
+            });
+            target.classList.add('active');
+            target.setAttribute('aria-current', 'page');
+        })();
 
         loadStockStats();
         startRandomMusic();
