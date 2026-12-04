@@ -1,410 +1,1133 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Trang Quản Trị Hệ Thống Key</title>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        * { box-sizing: border-box; }
-        body {
-            margin: 0;
-            min-height: 100vh;
-            background: #0b1120;
-            color: #fff;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-        }
-        .bg {
-            position: fixed;
-            inset: 0;
-            z-index: -1;
-            background: radial-gradient(circle at 15% 15%, rgba(16, 185, 129, 0.25), transparent 45%),
-                        radial-gradient(circle at 85% 85%, rgba(59, 130, 246, 0.25), transparent 45%),
-                        linear-gradient(rgba(10, 18, 32, 0.72), rgba(6, 12, 24, 0.88)),
-                        url("https://i.ibb.co/rRMZMk9h/file-0000000029f48211938a2a560fb9149c.png") center/cover no-repeat;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quản Trị Hệ Thống Key</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root{
+  --bg:#060a12;
+  --card:rgba(255,255,255,.045);
+  --card-2:rgba(255,255,255,.07);
+  --line:rgba(255,255,255,.10);
+  --line-strong:rgba(255,255,255,.18);
+  --txt:#e8eefc;
+  --muted:#8b9bb4;
+  --accent:#34d399;
+  --danger:#fb7185;
+  --phantom:#34d399;
+  --novax:#60a5fa;
+  --zytron:#fbbf24;
+  --rezzx:#fb7185;
+  --point:#f472b6;
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  min-height:100vh;
+  background:var(--bg);
+  color:var(--txt);
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+  font-size:14px;
+  -webkit-font-smoothing:antialiased;
+}
+.bg{
+  position:fixed;inset:0;z-index:-1;
+  background:
+    radial-gradient(900px 500px at 8% -5%,rgba(16,185,129,.20),transparent 60%),
+    radial-gradient(800px 500px at 100% 0%,rgba(59,130,246,.16),transparent 60%),
+    radial-gradient(700px 500px at 50% 110%,rgba(244,114,182,.10),transparent 60%),
+    linear-gradient(180deg,#060a12,#080d18 55%,#05080f);
+}
+.bg::after{
+  content:"";position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);
+  background-size:44px 44px;
+  mask-image:radial-gradient(circle at 50% 0%,#000 0%,transparent 75%);
+}
 
-        .admin-card {
-            width: 100%;
-            max-width: 480px;
-            background: rgba(255, 255, 255, 0.04);
-            backdrop-filter: blur(25px);
-            -webkit-backdrop-filter: blur(25px);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-radius: 26px;
-            padding: 28px;
-            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
-        }
+/* ---------- layout ---------- */
+.wrap{
+  width:100%;max-width:1000px;margin:0 auto;
+  padding:22px 18px 56px;
+}
 
-        .admin-header {
-            text-align: center;
-            margin-bottom: 18px;
-        }
-        .admin-header h2 {
-            margin: 0 0 6px;
-            color: #34d399;
-            font-size: 22px;
-            font-weight: 800;
-        }
-        .admin-header p {
-            margin: 0;
-            color: #94a3b8;
-            font-size: 13px;
-        }
+/* ---------- top bar ---------- */
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  margin-bottom:16px;flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand-badge{
+  width:46px;height:46px;flex:0 0 46px;border-radius:14px;
+  display:grid;place-items:center;font-size:20px;
+  background:linear-gradient(145deg,rgba(52,211,153,.22),rgba(52,211,153,.05));
+  border:1px solid rgba(52,211,153,.35);
+  color:var(--accent);
+  box-shadow:0 8px 24px rgba(16,185,129,.18);
+}
+.brand h1{
+  margin:0;font-size:17px;font-weight:800;letter-spacing:.2px;line-height:1.25;
+}
+.brand p{margin:2px 0 0;font-size:11.5px;color:var(--muted);letter-spacing:.3px}
+.top-right{display:flex;align-items:center;gap:8px}
+.pill{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:8px 13px;border-radius:999px;
+  border:1px solid var(--line);background:var(--card);
+  font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap;
+}
+.pill .dot{width:7px;height:7px;border-radius:50%;background:var(--muted)}
+.pill.ok{color:var(--accent);border-color:rgba(52,211,153,.32);background:rgba(52,211,153,.09)}
+.pill.ok .dot{background:var(--accent);box-shadow:0 0 0 4px rgba(52,211,153,.14)}
+.pill.bad{color:var(--danger);border-color:rgba(251,113,133,.32);background:rgba(251,113,133,.09)}
+.pill.bad .dot{background:var(--danger);box-shadow:0 0 0 4px rgba(251,113,133,.14)}
+.pill.warn{color:var(--zytron);border-color:rgba(251,191,36,.3);background:rgba(251,191,36,.08)}
+.pill.warn .dot{background:var(--zytron)}
 
-        .stats-box {
-            background: rgba(15, 23, 42, 0.65);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 14px;
-            border-radius: 16px;
-            margin-bottom: 18px;
-            text-align: center;
-            font-size: 13px;
-            font-weight: 600;
-            line-height: 1.65;
-        }
-        .stats-box span { color: #38bdf8; font-weight: 800; }
+/* ---------- panels ---------- */
+.panel{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  box-shadow:0 18px 40px rgba(0,0,0,.35);
+}
+.panel + .panel{margin-top:14px}
 
-        .form-group { margin-bottom: 15px; }
-        label { display: block; margin-bottom: 6px; font-size: 12px; font-weight: 700; color: #cbd5e1; text-transform: uppercase; letter-spacing: 0.5px; }
+/* ---------- auth ---------- */
+.auth{
+  display:flex;align-items:center;gap:12px;padding:14px 16px;flex-wrap:wrap;
+}
+.auth .label{
+  display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;
+  color:var(--muted);white-space:nowrap;
+}
+.auth .label i{color:var(--accent)}
+.auth-field{position:relative;flex:1 1 240px;min-width:180px}
+.auth-field input{width:100%;padding-right:44px}
+.auth .hint{font-size:11.5px;color:var(--muted);width:100%;margin-top:-2px}
+.auth .hint b{color:#cbd5e1;font-weight:600}
 
-        .row-2 {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            margin-bottom: 15px;
-        }
-        .row-2 .form-group { margin-bottom: 0; }
+/* ---------- inputs ---------- */
+input,textarea,select{
+  width:100%;
+  background:rgba(2,6,14,.55);
+  border:1px solid var(--line);
+  color:var(--txt);
+  border-radius:12px;
+  padding:11px 13px;
+  font-family:inherit;
+  font-size:13.5px;
+  outline:none;
+  transition:border-color .15s,box-shadow .15s,background .15s;
+}
+input::placeholder,textarea::placeholder{color:#5c6b83}
+input:focus,textarea:focus{
+  border-color:rgba(52,211,153,.55);
+  box-shadow:0 0 0 3px rgba(52,211,153,.12);
+  background:rgba(2,6,14,.75);
+}
+textarea{resize:vertical;min-height:132px;line-height:1.65;font-family:'JetBrains Mono',ui-monospace,Menlo,monospace;font-size:12.5px}
+label.fld{display:block;font-size:11.5px;font-weight:700;letter-spacing:.35px;color:var(--muted);text-transform:uppercase;margin-bottom:7px}
+label.fld i{margin-right:5px}
 
-        input, textarea {
-            width: 100%;
-            padding: 12px 16px;
-            background: rgba(15, 23, 42, 0.75);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            border-radius: 14px;
-            color: #fff;
-            font-size: 14px;
-            font-family: inherit;
-            outline: none;
-            transition: 0.2s;
-        }
-        input:focus, textarea:focus { border-color: #34d399; box-shadow: 0 0 10px rgba(52, 211, 153, 0.2); }
-        textarea { height: 90px; resize: vertical; }
+/* ---------- stats ---------- */
+.stats-grid{
+  display:grid;grid-template-columns:repeat(6,1fr);gap:10px;
+}
+.stat{
+  padding:13px 13px 12px;border-radius:15px;
+  background:var(--card);border:1px solid var(--line);
+  position:relative;overflow:hidden;
+}
+.stat::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c,var(--accent));opacity:.85;
+}
+.stat .k{
+  display:flex;align-items:center;gap:6px;
+  font-size:10.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;
+  color:var(--muted);margin-bottom:8px;white-space:nowrap;
+}
+.stat .k i{color:var(--c,var(--accent));font-size:11px}
+.stat .v{font-size:21px;font-weight:800;line-height:1;letter-spacing:-.4px}
+.stat .v.skel{color:#3b475c}
 
-        .btn-group {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 10px;
-            margin-top: 10px;
-        }
+/* ---------- tabs ---------- */
+.tabs{
+  display:flex;gap:6px;padding:6px;margin-top:14px;
+  background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:16px;
+  overflow-x:auto;scrollbar-width:none;
+}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  flex:1 1 auto;white-space:nowrap;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:11px 14px;border-radius:12px;border:1px solid transparent;
+  background:transparent;color:var(--muted);
+  font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;
+  transition:.16s;
+}
+.tab i{font-size:12.5px}
+.tab:hover{color:#cbd5e1;background:rgba(255,255,255,.04)}
+.tab.active{
+  color:#06120c;background:linear-gradient(145deg,#4ade80,#22c55e);
+  box-shadow:0 8px 20px rgba(34,197,94,.25);
+}
+.tab.active i{color:#06120c}
+.tab .badge{
+  font-size:10px;padding:1px 6px;border-radius:6px;background:rgba(255,255,255,.14);
+}
 
-        button {
-            width: 100%;
-            padding: 12px;
-            border: none;
-            border-radius: 14px;
-            font-weight: 800;
-            cursor: pointer;
-            font-size: 13px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            transition: 0.2s;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-        }
-        button:hover { transform: translateY(-2px); opacity: 0.92; }
+/* ---------- view ---------- */
+.view{padding:18px;margin-top:12px}
+.view[hidden]{display:none}
+.view-head{margin-bottom:16px}
+.view-head h2{margin:0;font-size:15px;font-weight:800;letter-spacing:.2px}
+.view-head p{margin:5px 0 0;font-size:12.5px;color:var(--muted);line-height:1.55}
 
-        .btn-phantom { background: linear-gradient(135deg, #3b82f6, #2563eb); color: #fff; }
-        .btn-novax { background: linear-gradient(135deg, #10b981, #059669); color: #fff; }
-        .btn-zytron { background: linear-gradient(135deg, #8b5cf6, #7c3aed); color: #fff; }
-        .btn-rezzx { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; }
-        .btn-points { background: linear-gradient(135deg, #ec4899, #db2777); color: #fff; }
+/* ---------- kho picker ---------- */
+.kho-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.kho{position:relative;cursor:pointer}
+.kho input{position:absolute;opacity:0;pointer-events:none}
+.kho .box{
+  display:flex;align-items:center;gap:10px;
+  padding:12px 13px;border-radius:14px;
+  background:rgba(255,255,255,.03);border:1px solid var(--line);
+  transition:.16s;
+}
+.kho .ic{
+  width:32px;height:32px;flex:0 0 32px;border-radius:10px;display:grid;place-items:center;
+  background:color-mix(in srgb,var(--c) 16%,transparent);
+  border:1px solid color-mix(in srgb,var(--c) 35%,transparent);
+  color:var(--c);font-size:13px;
+}
+.kho .nm{display:block;font-size:13px;font-weight:800;line-height:1.2}
+.kho .sub{display:block;font-size:10.5px;color:var(--muted);margin-top:2px}
+.kho:hover .box{border-color:var(--line-strong);background:rgba(255,255,255,.05)}
+.kho input:checked + .box{
+  border-color:color-mix(in srgb,var(--c) 60%,transparent);
+  background:color-mix(in srgb,var(--c) 11%,transparent);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 13%,transparent);
+}
+.kho input:focus-visible + .box{outline:2px solid var(--accent);outline-offset:2px}
 
-        .btn-del-phantom { background: rgba(59, 130, 246, 0.2); border: 1px solid #3b82f6; color: #93c5fd; }
-        .btn-del-novax { background: rgba(16, 185, 129, 0.2); border: 1px solid #10b981; color: #6ee7b7; }
-        .btn-del-zytron { background: rgba(139, 92, 246, 0.2); border: 1px solid #8b5cf6; color: #c4b5fd; }
-        .btn-del-rezzx { background: rgba(245, 158, 11, 0.2); border: 1px solid #f59e0b; color: #fcd34d; }
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  padding:12px 18px;border-radius:13px;border:1px solid var(--line-strong);
+  background:rgba(255,255,255,.06);color:var(--txt);
+  font-family:inherit;font-size:13.5px;font-weight:800;cursor:pointer;
+  transition:.16s;white-space:nowrap;
+}
+.btn:hover{background:rgba(255,255,255,.1);transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.btn-primary{
+  background:linear-gradient(145deg,#4ade80,#16a34a);color:#04140c;border-color:transparent;
+  box-shadow:0 10px 24px rgba(34,197,94,.26);
+}
+.btn-primary:hover{background:linear-gradient(145deg,#5eead4,#22c55e)}
+.btn-ghost{background:rgba(255,255,255,.04)}
+.btn-danger{
+  background:rgba(251,113,133,.12);color:#fda4af;border-color:rgba(251,113,133,.35);
+}
+.btn-danger:hover{background:rgba(251,113,133,.2)}
+.btn-block{width:100%}
+.btn-icon{padding:10px 12px;border-radius:11px}
+.btn .spin{display:none}
+.btn.busy .spin{display:inline-block}
+.btn.busy .ico{display:none}
+.btn.busy{pointer-events:none;opacity:.85}
 
-        .divider {
-            border: 0;
-            height: 1px;
-            background: rgba(255, 255, 255, 0.1);
-            margin: 20px 0;
-        }
+/* ---------- rows ---------- */
+.row{display:grid;gap:12px}
+.row-2{grid-template-columns:1fr 1fr}
+.row-3{grid-template-columns:1fr 1fr auto}
+.field{margin-bottom:14px}
+.field:last-child{margin-bottom:0}
+.mt{margin-top:14px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.count-chip{
+  font-size:11.5px;font-weight:700;color:var(--muted);
+  background:rgba(255,255,255,.05);border:1px solid var(--line);
+  padding:3px 9px;border-radius:999px;
+}
+.count-chip b{color:var(--accent)}
 
-        .key-result-box {
-            margin-top: 12px;
-            background: rgba(15, 23, 42, 0.85);
-            border: 1px solid rgba(236, 72, 153, 0.45);
-            border-radius: 14px;
-            padding: 12px;
-            font-size: 12.5px;
-            line-height: 1.6;
-            color: #f9a8d4;
-            white-space: pre-wrap;
-            word-break: break-all;
-        }
+/* ---------- result / log ---------- */
+.result{
+  margin-top:14px;padding:13px;border-radius:13px;
+  background:rgba(2,6,14,.5);border:1px dashed var(--line-strong);
+  font-family:ui-monospace,Menlo,monospace;font-size:12px;line-height:1.75;
+  white-space:pre-wrap;word-break:break-all;color:#bfe9d4;
+  max-height:280px;overflow:auto;
+}
+.result[hidden]{display:none}
+.result .rt{margin-bottom:8px;color:var(--muted);font-family:inherit;font-size:11.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase}
 
-        .back-home {
-            display: block;
-            text-align: center;
-            margin-top: 15px;
-            color: #94a3b8;
-            text-decoration: none;
-            font-size: 13px;
-            font-weight: 600;
-            transition: 0.2s;
-        }
-        .back-home:hover { color: #34d399; }
-    </style>
+.log{max-height:420px;overflow:auto;display:flex;flex-direction:column;gap:8px}
+.log-item{
+  display:flex;gap:11px;padding:11px 13px;border-radius:12px;
+  background:rgba(255,255,255,.03);border:1px solid var(--line);
+  font-size:12.5px;line-height:1.5;
+}
+.log-item .t{font-family:ui-monospace,monospace;font-size:11px;color:var(--muted);flex:0 0 auto;padding-top:1px}
+.log-item .m{flex:1;min-width:0;word-break:break-word}
+.log-item.ok{border-left:3px solid var(--accent)}
+.log-item.err{border-left:3px solid var(--danger)}
+.log-item.info{border-left:3px solid var(--novax)}
+.log-empty{color:var(--muted);font-size:12.5px;text-align:center;padding:26px 0}
+
+/* ---------- warning ---------- */
+.warn-box{
+  display:flex;gap:11px;padding:13px 14px;border-radius:13px;
+  background:rgba(251,113,133,.07);border:1px solid rgba(251,113,133,.24);
+  font-size:12.5px;line-height:1.6;color:#fecdd3;margin-bottom:16px;
+}
+.warn-box i{color:var(--danger);font-size:14px;margin-top:2px}
+.tip-box{
+  display:flex;gap:11px;padding:12px 14px;border-radius:13px;
+  background:rgba(96,165,250,.06);border:1px solid rgba(96,165,250,.2);
+  font-size:12.5px;line-height:1.6;color:#c7def9;margin-top:14px;
+}
+.tip-box i{color:var(--novax);margin-top:2px}
+
+/* ---------- footer ---------- */
+.footer{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin-top:16px;flex-wrap:wrap;
+}
+.back-home{
+  display:inline-flex;align-items:center;gap:8px;
+  color:var(--muted);text-decoration:none;font-size:12.5px;font-weight:700;
+  padding:9px 13px;border-radius:11px;border:1px solid var(--line);
+  background:rgba(255,255,255,.03);transition:.16s;
+}
+.back-home:hover{color:var(--accent);border-color:rgba(52,211,153,.35)}
+.footer .build{font-size:11px;color:#4b5a70}
+
+/* ---------- toast ---------- */
+.toasts{position:fixed;bottom:16px;right:16px;z-index:60;display:flex;flex-direction:column;gap:9px;max-width:min(92vw,360px)}
+.toast{
+  display:flex;gap:10px;align-items:flex-start;
+  padding:12px 14px;border-radius:13px;
+  background:#0e1626;border:1px solid var(--line-strong);
+  box-shadow:0 18px 40px rgba(0,0,0,.5);
+  font-size:12.8px;line-height:1.5;
+  animation:tin .22s ease-out;
+}
+.toast.leaving{animation:tout .2s ease-in forwards}
+.toast i{margin-top:1px}
+.toast.ok{border-left:3px solid var(--accent)} .toast.ok i{color:var(--accent)}
+.toast.err{border-left:3px solid var(--danger)} .toast.err i{color:var(--danger)}
+.toast.info{border-left:3px solid var(--novax)} .toast.info i{color:var(--novax)}
+@keyframes tin{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+@keyframes tout{to{opacity:0;transform:translateX(18px)}}
+
+/* ---------- modal ---------- */
+.modal{
+  position:fixed;inset:0;z-index:70;display:grid;place-items:center;
+  background:rgba(3,7,14,.72);backdrop-filter:blur(6px);padding:18px;
+}
+.modal[hidden]{display:none}
+.modal-card{
+  width:100%;max-width:400px;padding:22px;border-radius:19px;
+  background:#0d1524;border:1px solid var(--line-strong);
+  box-shadow:0 30px 60px rgba(0,0,0,.6);
+}
+.modal-card h3{margin:0 0 8px;font-size:15.5px;font-weight:800}
+.modal-card p{margin:0 0 18px;font-size:13px;color:var(--muted);line-height:1.6}
+.modal-card p b{color:var(--txt)}
+
+/* ---------- responsive ---------- */
+@media (max-width:860px){
+  .stats-grid{grid-template-columns:repeat(3,1fr)}
+  .kho-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:560px){
+  .wrap{padding:16px 12px 44px}
+  .brand h1{font-size:15px}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .stat .v{font-size:18px}
+  .row-2,.row-3{grid-template-columns:1fr}
+  .view{padding:15px}
+  .tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;overflow:visible}
+  .tab{padding:12px 9px;font-size:12.5px;gap:7px}
+  .tab i{font-size:12.5px}
+  .tab .badge{margin-left:2px}
+  .auth .btn{flex:1 1 100%}
+  .auth .label{flex:1 1 100%}
+}
+</style>
 </head>
 <body>
-    <div class="bg"></div>
-    <div class="admin-card">
-        <div class="admin-header">
-            <h2>⚡ QUẢN TRỊ HỆ THỐNG</h2>
-            <p>Nạp, tạo key point và quản lý kho key tự động</p>
-        </div>
+<div class="bg"></div>
 
-        <div class="stats-box" id="statsBox">
-            <i class="fa-solid fa-spinner fa-spin"></i> Đang tải thông tin kho...
-        </div>
+<div class="wrap">
 
-        <div class="form-group">
-            <label><i class="fa-solid fa-lock"></i> Mật Khẩu Admin:</label>
-            <input type="password" id="adminPass" placeholder="Nhập mật khẩu quản trị...">
-        </div>
+  <!-- ================= TOP BAR ================= -->
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-badge"><i class="fa-solid fa-bolt"></i></div>
+      <div>
+        <h1>QUẢN TRỊ HỆ THỐNG</h1>
+        <p>Key Store &amp; Point Manager</p>
+      </div>
+    </div>
+    <div class="top-right">
+      <span class="pill" id="connPill"><span class="dot"></span><span id="connText">Đang kiểm tra</span></span>
+      <button class="btn btn-icon btn-ghost" id="btnRefresh" title="Tải lại số liệu">
+        <i class="fa-solid fa-rotate"></i>
+      </button>
+    </div>
+  </div>
 
-        <div class="form-group">
-            <label><i class="fa-solid fa-key"></i> Danh Sách Key (Mỗi key 1 dòng):</label>
-            <textarea id="keyInput" placeholder="KEY_123_ABC&#10;KEY_456_XYZ"></textarea>
-        </div>
+  <!-- ================= AUTH ================= -->
+  <div class="panel auth">
+    <span class="label"><i class="fa-solid fa-shield-halved"></i> Mật khẩu admin</span>
+    <div class="auth-field">
+      <input type="password" id="adminPass" placeholder="Nhập mật khẩu quản trị..." autocomplete="current-password">
+    </div>
+    <button class="btn btn-primary" id="btnLogin">
+      <i class="fa-solid fa-arrow-right-to-bracket ico"></i>
+      <i class="fa-solid fa-circle-notch fa-spin spin"></i>
+      <span>Kết nối</span>
+    </button>
+    <div class="hint" id="authHint">Mật khẩu chỉ lưu trong <b>phiên làm việc này</b> (đóng tab là mất), không lưu lên máy chủ.</div>
+  </div>
 
-        <div class="btn-group">
-            <button class="btn-phantom" onclick="addKeys('phantom')">
-                <i class="fa-solid fa-ghost"></i> Nạp Key Phantom & Aimhack
-            </button>
-            <button class="btn-novax" onclick="addKeys('novax')">
-                <i class="fa-solid fa-shield-halved"></i> Nạp Key NovaX Client
-            </button>
-            <button class="btn-zytron" onclick="addKeys('zytron')">
-                <i class="fa-solid fa-bolt"></i> Nạp Key Zytron (1 Day)
-            </button>
-            <button class="btn-rezzx" onclick="addKeys('rezzx')">
-                <i class="fa-solid fa-fire"></i> Nạp Key Rezzx
-            </button>
-        </div>
+  <!-- ================= STATS ================= -->
+  <div class="stats-grid mt">
+    <div class="stat" style="--c:var(--phantom)">
+      <div class="k"><i class="fa-solid fa-ghost"></i> Phantom</div>
+      <div class="v skel" id="s-phantom">--</div>
+    </div>
+    <div class="stat" style="--c:var(--novax)">
+      <div class="k"><i class="fa-solid fa-shield-halved"></i> Novax</div>
+      <div class="v skel" id="s-novax">--</div>
+    </div>
+    <div class="stat" style="--c:var(--zytron)">
+      <div class="k"><i class="fa-solid fa-bolt"></i> Zytron</div>
+      <div class="v skel" id="s-zytron">--</div>
+    </div>
+    <div class="stat" style="--c:var(--rezzx)">
+      <div class="k"><i class="fa-solid fa-fire"></i> Rezzx</div>
+      <div class="v skel" id="s-rezzx">--</div>
+    </div>
+    <div class="stat" style="--c:var(--point)">
+      <div class="k"><i class="fa-solid fa-wand-magic-sparkles"></i> Key Point</div>
+      <div class="v skel" id="s-point">--</div>
+    </div>
+    <div class="stat" style="--c:#a78bfa">
+      <div class="k"><i class="fa-solid fa-users"></i> User GG</div>
+      <div class="v skel" id="s-users">--</div>
+    </div>
+  </div>
 
-        <hr class="divider">
+  <!-- ================= TABS ================= -->
+  <nav class="tabs" role="tablist">
+    <button class="tab active" role="tab" data-view="add">
+      <i class="fa-solid fa-cloud-arrow-up"></i><span class="label">Nạp Key</span>
+    </button>
+    <button class="tab" role="tab" data-view="point">
+      <i class="fa-solid fa-wand-magic-sparkles"></i><span class="label">Key Point</span>
+    </button>
+    <button class="tab" role="tab" data-view="remove">
+      <i class="fa-solid fa-trash-can"></i><span class="label">Xóa Key</span>
+    </button>
+    <button class="tab" role="tab" data-view="log">
+      <i class="fa-solid fa-list-check"></i><span class="label">Nhật Ký</span>
+      <span class="badge" id="logBadge">0</span>
+    </button>
+  </nav>
 
-        <div class="form-group">
-            <label style="color: #f472b6;"><i class="fa-solid fa-coins"></i> Tạo Key Point Tùy Chỉnh (Web Shader):</label>
-            <div class="row-2">
-                <div class="form-group">
-                    <label for="pointAmountInput">Số Point mỗi key:</label>
-                    <input type="number" id="pointAmountInput" value="10" min="1" placeholder="VD: 1, 5, 10, 50">
-                </div>
-                <div class="form-group">
-                    <label for="pointKeyCountInput">Số lượng key:</label>
-                    <input type="number" id="pointKeyCountInput" value="1" min="1" max="200" placeholder="VD: 1">
-                </div>
-            </div>
-        </div>
-
-        <div class="btn-group">
-            <button class="btn-points" onclick="createPointKeys()">
-                <i class="fa-solid fa-wand-magic-sparkles"></i> Tạo Key Point Ngay
-            </button>
-            <button class="btn-del-zytron" onclick="copyPointKeys()">
-                <i class="fa-regular fa-copy"></i> Sao chép Key Point vừa tạo
-            </button>
-        </div>
-
-        <div id="pointKeyResult" class="key-result-box" style="display: none;"></div>
-
-        <hr class="divider">
-
-        <div class="form-group">
-            <label style="color: #f87171;"><i class="fa-solid fa-trash-arrow-up"></i> Xóa Nhầm Key Gần Nhất:</label>
-            <input type="number" id="removeCountInput" placeholder="Nhập số lượng key muốn xóa (vd: 24)..." min="1">
-        </div>
-
-        <div class="btn-group">
-            <button class="btn-del-phantom" onclick="removeRecentKeys('phantom')">
-                <i class="fa-solid fa-trash"></i> Xóa bớt kho Phantom gần nhất
-            </button>
-            <button class="btn-del-novax" onclick="removeRecentKeys('novax')">
-                <i class="fa-solid fa-trash"></i> Xóa bớt kho Novax gần nhất
-            </button>
-            <button class="btn-del-zytron" onclick="removeRecentKeys('zytron')">
-                <i class="fa-solid fa-trash"></i> Xóa bớt kho Zytron gần nhất
-            </button>
-            <button class="btn-del-rezzx" onclick="removeRecentKeys('rezzx')">
-                <i class="fa-solid fa-trash"></i> Xóa bớt kho Rezzx gần nhất
-            </button>
-        </div>
-
-        <a href="https://toiyeumeban.site" class="back-home">
-            <i class="fa-solid fa-arrow-left"></i> Quay lại trang chủ Getkey
-        </a>
+  <!-- ================= VIEW: NẠP KEY ================= -->
+  <section class="panel view" id="view-add" role="tabpanel">
+    <div class="view-head">
+      <h2><i class="fa-solid fa-cloud-arrow-up" style="color:var(--accent)"></i> Nạp key vào kho</h2>
+      <p>Chọn kho cần nạp, dán danh sách key (mỗi dòng một key) rồi bấm nạp. Key trùng sẽ do máy chủ tự xử lý.</p>
     </div>
 
-    <script>
-        const BACKEND_URL = "https://tuanq.onrender.com";
-        let latestCreatedPointKeys = [];
+    <label class="fld"><i class="fa-solid fa-layer-group"></i> Chọn kho</label>
+    <div class="kho-grid" style="margin-bottom:16px">
+      <label class="kho" style="--c:var(--phantom)">
+        <input type="radio" name="khoAdd" value="phantom" checked>
+        <span class="box">
+          <span class="ic"><i class="fa-solid fa-ghost"></i></span>
+          <span><span class="nm">Phantom</span><span class="sub">Phantom &amp; Aimhack</span></span>
+        </span>
+      </label>
+      <label class="kho" style="--c:var(--novax)">
+        <input type="radio" name="khoAdd" value="novax">
+        <span class="box">
+          <span class="ic"><i class="fa-solid fa-shield-halved"></i></span>
+          <span><span class="nm">Novax</span><span class="sub">NovaX Client</span></span>
+        </span>
+      </label>
+      <label class="kho" style="--c:var(--zytron)">
+        <input type="radio" name="khoAdd" value="zytron">
+        <span class="box">
+          <span class="ic"><i class="fa-solid fa-bolt"></i></span>
+          <span><span class="nm">Zytron</span><span class="sub">1 Day</span></span>
+        </span>
+      </label>
+      <label class="kho" style="--c:var(--rezzx)">
+        <input type="radio" name="khoAdd" value="rezzx">
+        <span class="box">
+          <span class="ic"><i class="fa-solid fa-fire"></i></span>
+          <span><span class="nm">Rezzx</span><span class="sub">Rezzx Client</span></span>
+        </span>
+      </label>
+    </div>
 
-        const addEndpoints = {
-            phantom: '/api/admin/add-keys',
-            novax: '/api/admin/add-novax-keys',
-            zytron: '/api/admin/add-zytron-keys',
-            rezzx: '/api/admin/add-rezzx-keys'
-        };
+    <div class="field">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:7px;gap:10px;flex-wrap:wrap">
+        <label class="fld" style="margin:0"><i class="fa-solid fa-key"></i> Danh sách key</label>
+        <span class="count-chip">Đã nhập: <b id="keyCount">0</b> key</span>
+      </div>
+      <textarea id="keyInput" placeholder="KEY_123_ABC&#10;KEY_456_XYZ&#10;KEY_789_QWE" spellcheck="false"></textarea>
+    </div>
 
-        async function loadStats() {
-            try {
-                const res = await fetch(`${BACKEND_URL}/api/admin/stats`);
-                const data = await res.json();
-                if (data.success) {
-                    document.getElementById('statsBox').innerHTML =
-                        `📦 Phantom: <span>${data.totalKeys ?? 0}</span> | 🛡️ Novax: <span>${data.totalNovaxKeys ?? 0}</span><br>` +
-                        `⚡ Zytron: <span>${data.totalZytronKeys ?? 0}</span> | 🔥 Rezzx: <span>${data.totalRezzxKeys ?? 0}</span><br>` +
-                        `✨ Key Shader: <span>${data.activeShaderKeys ?? 0}</span> | 👤 User GG: <span>${data.totalShaderUsers ?? 0}</span>`;
-                }
-            } catch (e) {
-                document.getElementById('statsBox').innerText = "❌ Không thể kết nối tới máy chủ!";
-            }
+    <div class="actions">
+      <button class="btn btn-primary" data-add-btn id="btnAdd">
+        <i class="fa-solid fa-cloud-arrow-up ico"></i>
+        <i class="fa-solid fa-circle-notch fa-spin spin"></i>
+        <span id="btnAddLabel">Nạp vào kho</span>
+      </button>
+      <button class="btn btn-ghost" id="btnClearInput">
+        <i class="fa-regular fa-trash-can"></i> Xóa nội dung
+      </button>
+      <span style="font-size:11.5px;color:var(--muted)"><i class="fa-solid fa-keyboard"></i> Ctrl + Enter để nạp nhanh</span>
+    </div>
+
+    <div class="result" id="addResult" hidden></div>
+  </section>
+
+  <!-- ================= VIEW: KEY POINT ================= -->
+  <section class="panel view" id="view-point" role="tabpanel" hidden>
+    <div class="view-head">
+      <h2><i class="fa-solid fa-wand-magic-sparkles" style="color:var(--point)"></i> Tạo Key Point (Web Shader)</h2>
+      <p>Mỗi key có một số point cố định. Bỏ trống ô "key tự đặt" thì máy chủ tự sinh key ngẫu nhiên.</p>
+    </div>
+
+    <div class="row row-2">
+      <div class="field">
+        <label class="fld" for="pointAmount"><i class="fa-solid fa-coins"></i> Số point / key</label>
+        <input type="number" id="pointAmount" value="10" min="1" max="100000" placeholder="VD: 10">
+      </div>
+      <div class="field">
+        <label class="fld" for="pointCount"><i class="fa-solid fa-hashtag"></i> Số lượng key</label>
+        <input type="number" id="pointCount" value="1" min="1" max="200" placeholder="VD: 1">
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="fld" for="pointCustom"><i class="fa-solid fa-pen-to-square"></i> Key tự đặt <span style="text-transform:none;font-weight:600;color:#5c6b83">(tùy chọn)</span></label>
+      <textarea id="pointCustom" placeholder="Để trống nếu muốn hệ thống tự sinh key&#10;Mỗi dòng một key nếu bạn muốn đặt tên riêng" spellcheck="false" style="min-height:96px"></textarea>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary" id="btnCreatePoint">
+        <i class="fa-solid fa-wand-magic-sparkles ico"></i>
+        <i class="fa-solid fa-circle-notch fa-spin spin"></i>
+        <span>Tạo Key Point</span>
+      </button>
+      <button class="btn btn-ghost" id="btnCopyPoint">
+        <i class="fa-regular fa-copy"></i> Sao chép key vừa tạo
+      </button>
+    </div>
+
+    <div class="result" id="pointResult" hidden></div>
+    <div class="tip-box">
+      <i class="fa-solid fa-circle-info"></i>
+      <div>Key point dùng cho <b>web shader</b>, không dùng chung kho với Phantom / Novax / Zytron / Rezzx.</div>
+    </div>
+  </section>
+
+  <!-- ================= VIEW: XÓA KEY ================= -->
+  <section class="panel view" id="view-remove" role="tabpanel" hidden>
+    <div class="view-head">
+      <h2><i class="fa-solid fa-trash-can" style="color:var(--danger)"></i> Xóa key nạp nhầm</h2>
+      <p>Chỉ xóa được các key <b>nạp gần nhất</b> trong kho đã chọn. Thao tác không hoàn tác được.</p>
+    </div>
+
+    <div class="warn-box">
+      <i class="fa-solid fa-triangle-exclamation"></i>
+      <div>Kiểm tra kỹ số lượng trước khi xóa. Key đã phát cho người dùng sẽ bị vô hiệu hóa ngay.</div>
+    </div>
+
+    <label class="fld"><i class="fa-solid fa-layer-group"></i> Chọn kho cần xóa</label>
+    <div class="kho-grid" style="margin-bottom:16px">
+      <label class="kho" style="--c:var(--phantom)">
+        <input type="radio" name="khoRemove" value="phantom" checked>
+        <span class="box">
+          <span class="ic"><i class="fa-solid fa-ghost"></i></span>
+          <span><span class="nm">Phantom</span></span>
+        </span>
+      </label>
+      <label class="kho" style="--c:var(--novax)">
+        <input type="radio" name="khoRemove" value="novax">
+        <span class="box">
+          <span class="ic"><i class="fa-solid fa-shield-halved"></i></span>
+          <span><span class="nm">Novax</span></span>
+        </span>
+      </label>
+      <label class="kho" style="--c:var(--zytron)">
+        <input type="radio" name="khoRemove" value="zytron">
+        <span class="box">
+          <span class="ic"><i class="fa-solid fa-bolt"></i></span>
+          <span><span class="nm">Zytron</span></span>
+        </span>
+      </label>
+      <label class="kho" style="--c:var(--rezzx)">
+        <input type="radio" name="khoRemove" value="rezzx">
+        <span class="box">
+          <span class="ic"><i class="fa-solid fa-fire"></i></span>
+          <span><span class="nm">Rezzx</span></span>
+        </span>
+      </label>
+    </div>
+
+    <div class="field" style="max-width:280px">
+      <label class="fld" for="removeCount"><i class="fa-solid fa-hashtag"></i> Số key muốn xóa</label>
+      <input type="number" id="removeCount" min="1" placeholder="VD: 24">
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-danger" id="btnRemove">
+        <i class="fa-solid fa-trash ico"></i>
+        <i class="fa-solid fa-circle-notch fa-spin spin"></i>
+        <span>Xóa key gần nhất</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ================= VIEW: LOG ================= -->
+  <section class="panel view" id="view-log" role="tabpanel" hidden>
+    <div class="view-head" style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
+      <div>
+        <h2><i class="fa-solid fa-list-check" style="color:var(--novax)"></i> Nhật ký phiên làm việc</h2>
+        <p>Ghi lại các thao tác bạn vừa thực hiện trong tab này (chỉ lưu trên máy, mất khi đóng tab).</p>
+      </div>
+      <button class="btn btn-ghost btn-icon" id="btnClearLog" title="Xóa nhật ký"><i class="fa-regular fa-trash-can"></i></button>
+    </div>
+    <div class="log" id="logList">
+      <div class="log-empty">Chưa có thao tác nào</div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <div class="footer">
+    <a href="https://toiyeumeban.site" class="back-home">
+      <i class="fa-solid fa-arrow-left"></i> Quay lại trang chủ Getkey
+    </a>
+    <span class="build">Admin Console • v2.0</span>
+  </div>
+</div>
+
+<div class="toasts" id="toasts"></div>
+
+<!-- ================= CONFIRM MODAL ================= -->
+<div class="modal" id="modal" hidden>
+  <div class="modal-card">
+    <h3 id="modalTitle">Xác nhận</h3>
+    <p id="modalText"></p>
+    <div class="actions" style="justify-content:flex-end">
+      <button class="btn btn-ghost" id="modalCancel">Hủy</button>
+      <button class="btn btn-danger" id="modalOk">Xóa</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =======================================================================
+   CẤU HÌNH
+   Đổi BACKEND_URL nếu bạn chuyển backend sang server khác.
+   Có thể ghi đè nhanh bằng ?backend=https://... trên URL.
+   ======================================================================= */
+const DEFAULT_BACKEND = "https://tuanq.onrender.com";
+const BACKEND_URL = (new URLSearchParams(location.search).get("backend") || DEFAULT_BACKEND).replace(/\/+$/, "");
+
+const ENDPOINTS = {
+  stats:        '/api/admin/stats',
+  add: {
+    phantom: '/api/admin/add-keys',
+    novax:   '/api/admin/add-novax-keys',
+    zytron:  '/api/admin/add-zytron-keys',
+    rezzx:   '/api/admin/add-rezzx-keys'
+  },
+  createPoints: '/api/admin/create-shader-keys',
+  removeRecent: '/api/admin/remove-recent-keys'
+};
+
+const KHO_NAME = { phantom: 'Phantom', novax: 'Novax', zytron: 'Zytron', rezzx: 'Rezzx' };
+
+/* ---------- state ---------- */
+let adminPass = sessionStorage.getItem('adm_pass') || '';
+let latestPointKeys = [];
+let logEntries = [];
+
+/* ---------- helpers ---------- */
+const $ = id => document.getElementById(id);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+function toast(msg, kind = 'info', timeout = 3800) {
+  const icons = { ok: 'fa-circle-check', err: 'fa-circle-exclamation', info: 'fa-circle-info' };
+  const el = document.createElement('div');
+  el.className = `toast ${kind}`;
+  el.innerHTML = `<i class="fa-solid ${icons[kind] || icons.info}"></i><div></div>`;
+  el.lastElementChild.textContent = msg;
+  $('toasts').appendChild(el);
+  setTimeout(() => {
+    el.classList.add('leaving');
+    setTimeout(() => el.remove(), 220);
+  }, timeout);
+}
+
+function addLog(msg, kind = 'info') {
+  const t = new Date().toLocaleTimeString('vi-VN', { hour12: false });
+  logEntries.unshift({ t, msg, kind });
+  if (logEntries.length > 80) logEntries.pop();
+  renderLog();
+}
+
+function renderLog() {
+  const box = $('logList');
+  $('logBadge').textContent = logEntries.length;
+  if (!logEntries.length) {
+    box.innerHTML = '<div class="log-empty">Chưa có thao tác nào</div>';
+    return;
+  }
+  box.innerHTML = '';
+  for (const it of logEntries) {
+    const d = document.createElement('div');
+    d.className = `log-item ${it.kind}`;
+    const time = document.createElement('span');
+    time.className = 't';
+    time.textContent = it.t;
+    const m = document.createElement('span');
+    m.className = 'm';
+    m.textContent = it.msg;
+    d.append(time, m);
+    box.appendChild(d);
+  }
+}
+
+function setConn(state, text) {
+  const pill = $('connPill');
+  pill.className = 'pill' + (state === 'ok' ? ' ok' : state === 'bad' ? ' bad' : state === 'warn' ? ' warn' : '');
+  $('connText').textContent = text;
+}
+
+function busy(btn, on) {
+  btn.classList.toggle('busy', on);
+  btn.disabled = on;
+}
+
+function requirePass() {
+  if (!adminPass) {
+    toast('Nhập mật khẩu admin trước đã nhé!', 'err');
+    $('adminPass').focus();
+    return false;
+  }
+  return true;
+}
+
+/* ---------- API layer: retry cho Render cold start ---------- */
+async function api(path, { method = 'GET', body = null, retries = 2, timeout = 25000 } = {}) {
+  const url = BACKEND_URL + path;
+  let lastError;
+
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), timeout);
+
+    try {
+      const res = await fetch(url, {
+        method,
+        headers: body ? { 'Content-Type': 'application/json' } : undefined,
+        body: body ? JSON.stringify(body) : undefined,
+        signal: ctrl.signal,
+        cache: 'no-store'
+      });
+      clearTimeout(timer);
+
+      const raw = await res.text();
+      let data;
+      try {
+        data = JSON.parse(raw);
+      } catch {
+        // Server đang khởi động / trả HTML 502 → thử lại
+        throw new Error('SERVER_NOT_READY');
+      }
+      if (!res.ok && data && data.success === undefined) {
+        throw new Error(data.message || `HTTP ${res.status}`);
+      }
+      return data;
+    } catch (err) {
+      clearTimeout(timer);
+      lastError = err;
+      if (attempt < retries) {
+        setConn('warn', 'Đang khởi động máy chủ...');
+        await sleep(1800 + attempt * 1500);
+      }
+    }
+  }
+  throw lastError;
+}
+
+function explainError(err) {
+  const msg = String(err && err.message || err);
+  if (msg === 'SERVER_NOT_READY') return 'Máy chủ đang khởi động (Render ngủ), thử lại sau vài giây.';
+  if (msg.includes('AbortError') || msg.includes('aborted')) return 'Máy chủ phản hồi quá chậm, thử lại giúp mình.';
+  if (msg.includes('Failed to fetch')) return 'Không kết nối được máy chủ. Kiểm tra mạng hoặc backend.';
+  return msg;
+}
+
+/* ---------- stats ---------- */
+async function loadStats(silent = false) {
+  if (!silent) setConn('', 'Đang tải...');
+  try {
+    const data = await api(ENDPOINTS.stats, { retries: 2 });
+    if (!data || !data.success) throw new Error((data && data.message) || 'Không lấy được số liệu');
+
+    const set = (id, val) => {
+      const el = $(id);
+      el.textContent = (val ?? 0).toLocaleString('vi-VN');
+      el.classList.remove('skel');
+    };
+    set('s-phantom', data.totalKeys);
+    set('s-novax', data.totalNovaxKeys);
+    set('s-zytron', data.totalZytronKeys);
+    set('s-rezzx', data.totalRezzxKeys);
+    set('s-point', data.activeShaderKeys);
+    set('s-users', data.totalShaderUsers);
+
+    setConn('ok', 'Máy chủ hoạt động');
+    return true;
+  } catch (err) {
+    setConn('bad', 'Mất kết nối');
+    if (!silent) toast(explainError(err), 'err');
+    return false;
+  }
+}
+
+/* ---------- tabs ---------- */
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    document.querySelectorAll('.view').forEach(v => v.hidden = true);
+    $('view-' + tab.dataset.view).hidden = false;
+  });
+});
+
+/* ---------- auth ---------- */
+function applyPass() {
+  const f = $('adminPass'), b = $('btnLogin');
+  if (adminPass) {
+    f.value = '';
+    f.placeholder = '••••••••  (đã lưu cho phiên này)';
+    b.className = 'btn btn-ghost';
+    b.innerHTML = '<i class="fa-solid fa-rotate-left ico"></i><span>Đổi mật khẩu</span>';
+    $('authHint').innerHTML = 'Đã lưu mật khẩu cho phiên làm việc này. Bấm <b>Đổi mật khẩu</b> nếu muốn nhập lại.';
+  } else {
+    f.placeholder = 'Nhập mật khẩu quản trị...';
+    b.className = 'btn btn-primary';
+    b.innerHTML = '<i class="fa-solid fa-arrow-right-to-bracket ico"></i><span>Kết nối</span>';
+    $('authHint').innerHTML = 'Mật khẩu chỉ lưu trong <b>phiên làm việc này</b> (đóng tab là mất), không lưu lên máy chủ.';
+  }
+}
+
+$('btnLogin').addEventListener('click', async () => {
+  const f = $('adminPass');
+  const val = f.value.trim();
+
+  if (!val) {
+    if (adminPass) {
+      adminPass = '';
+      sessionStorage.removeItem('adm_pass');
+      applyPass();
+      toast('Đã xóa mật khẩu khỏi phiên', 'info');
+      f.focus();
+      return;
+    }
+    toast('Nhập mật khẩu admin trước đã nhé!', 'err');
+    f.focus();
+    return;
+  }
+
+  adminPass = val;
+  sessionStorage.setItem('adm_pass', adminPass);
+  applyPass();
+  toast('Đã lưu mật khẩu cho phiên này', 'ok');
+  addLog('Đã nhập mật khẩu admin', 'info');
+  await loadStats(true);
+});
+
+$('adminPass').addEventListener('keydown', e => {
+  if (e.key === 'Enter') $('btnLogin').click();
+});
+
+/* ---------- refresh ---------- */
+$('btnRefresh').addEventListener('click', async e => {
+  const btn = e.currentTarget;
+  busy(btn, true);
+  await loadStats();
+  busy(btn, false);
+});
+
+/* ---------- nạp key ---------- */
+function keyLines() {
+  return $('keyInput').value.split('\n').map(k => k.trim()).filter(Boolean);
+}
+$('keyInput').addEventListener('input', () => {
+  $('keyCount').textContent = keyLines().length;
+});
+
+function setAddLabel() {
+  const kho = document.querySelector('input[name="khoAdd"]:checked').value;
+  $('btnAddLabel').textContent = `Nạp vào ${KHO_NAME[kho]}`;
+}
+document.querySelectorAll('input[name="khoAdd"]').forEach(r => r.addEventListener('change', setAddLabel));
+
+async function doAddKeys() {
+  const btn = $('btnAdd');
+  if (btn.classList.contains('busy')) return;
+  if (!requirePass()) return;
+
+  const kho = document.querySelector('input[name="khoAdd"]:checked').value;
+  const keys = keyLines();
+
+  if (!keys.length) {
+    toast('Dán ít nhất một key vào ô danh sách!', 'err');
+    $('keyInput').focus();
+    return;
+  }
+  if (keys.length > 2000) {
+    toast('Một lần tối đa 2000 key, chia nhỏ ra nhé.', 'err');
+    return;
+  }
+
+  busy(btn, true);
+  try {
+    const data = await api(ENDPOINTS.add[kho], {
+      method: 'POST',
+      body: { pass: adminPass, keys }
+    });
+    const ok = !!(data && data.success);
+    const msg = (data && data.message) || (ok ? 'Nạp key thành công' : 'Máy chủ không phản hồi thành công');
+
+    toast(msg, ok ? 'ok' : 'err');
+    addLog(`Nạp ${keys.length} key vào ${KHO_NAME[kho]} → ${msg}`, ok ? 'ok' : 'err');
+
+    const box = $('addResult');
+    box.hidden = false;
+    box.innerHTML = '';
+    const head = document.createElement('div');
+    head.className = 'rt';
+    head.textContent = `${KHO_NAME[kho]} • ${new Date().toLocaleTimeString('vi-VN', { hour12: false })}`;
+    const body = document.createElement('div');
+    body.textContent = msg;
+    box.append(head, body);
+
+    if (ok) {
+      $('keyInput').value = '';
+      $('keyCount').textContent = '0';
+      loadStats(true);
+    }
+  } catch (err) {
+    const m = explainError(err);
+    toast(m, 'err');
+    addLog(`Nạp key ${KHO_NAME[kho]} thất bại → ${m}`, 'err');
+  } finally {
+    busy(btn, false);
+  }
+}
+$('btnAdd').addEventListener('click', doAddKeys);
+$('btnClearInput').addEventListener('click', () => {
+  $('keyInput').value = '';
+  $('keyCount').textContent = '0';
+});
+$('keyInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+    e.preventDefault();
+    doAddKeys();
+  }
+});
+
+/* ---------- key point ---------- */
+async function doCreatePoints() {
+  const btn = $('btnCreatePoint');
+  if (btn.classList.contains('busy')) return;
+  if (!requirePass()) return;
+
+  const points = parseInt($('pointAmount').value, 10);
+  const count = parseInt($('pointCount').value, 10) || 1;
+  const customKeys = $('pointCustom').value.split('\n').map(k => k.trim()).filter(Boolean);
+
+  if (!Number.isFinite(points) || points <= 0) {
+    toast('Số point phải lớn hơn 0!', 'err');
+    $('pointAmount').focus();
+    return;
+  }
+  if (count < 1 || count > 200) {
+    toast('Số lượng key trong khoảng 1 – 200!', 'err');
+    $('pointCount').focus();
+    return;
+  }
+
+  const payload = { pass: adminPass, points, count };
+  if (customKeys.length) payload.customKeys = customKeys;
+
+  busy(btn, true);
+  try {
+    const data = await api(ENDPOINTS.createPoints, { method: 'POST', body: payload });
+    const ok = !!(data && data.success);
+    const msg = (data && data.message) || (ok ? 'Tạo key point thành công' : 'Không tạo được key point');
+
+    toast(msg, ok ? 'ok' : 'err');
+    addLog(`Tạo ${count} key point (${points} point/key) → ${msg}`, ok ? 'ok' : 'err');
+
+    if (ok) {
+      latestPointKeys = data.keys || [];
+      const box = $('pointResult');
+      box.hidden = false;
+      box.innerHTML = '';
+      const head = document.createElement('div');
+      head.className = 'rt';
+      head.textContent = `${latestPointKeys.length} key • ${points} point/key`;
+      const body = document.createElement('div');
+      body.textContent = latestPointKeys.join('\n');
+      box.append(head, body);
+      if (customKeys.length) $('pointCustom').value = '';
+      loadStats(true);
+    }
+  } catch (err) {
+    const m = explainError(err);
+    toast(m, 'err');
+    addLog(`Tạo key point thất bại → ${m}`, 'err');
+  } finally {
+    busy(btn, false);
+  }
+}
+$('btnCreatePoint').addEventListener('click', doCreatePoints);
+
+function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+  return new Promise((resolve, reject) => {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy') ? resolve() : reject(); }
+    catch (e) { reject(e); }
+    finally { document.body.removeChild(ta); }
+  });
+}
+
+$('btnCopyPoint').addEventListener('click', () => {
+  if (!latestPointKeys.length) {
+    toast('Chưa có key nào được tạo trong phiên này!', 'err');
+    return;
+  }
+  copyText(latestPointKeys.join('\n'))
+    .then(() => {
+      toast(`Đã sao chép ${latestPointKeys.length} key!`, 'ok');
+      addLog(`Sao chép ${latestPointKeys.length} key point`, 'ok');
+    })
+    .catch(() => {
+      const box = $('pointResult');
+      box.hidden = false;
+      toast('Trình duyệt chặn copy tự động — key đã hiện bên dưới, bôi đen để copy tay.', 'info', 5000);
+    });
+});
+
+/* ---------- xóa key ---------- */
+function openModal(title, html, onOk, okText = 'Xóa') {
+  $('modalTitle').textContent = title;
+  $('modalText').innerHTML = html;
+  $('modalOk').textContent = okText;
+  $('modalOk').classList.toggle('btn-danger', okText === 'Xóa');
+  $('modal').hidden = false;
+
+  const close = () => {
+    $('modal').hidden = true;
+    $('modalOk').onclick = null;
+    $('modalCancel').onclick = null;
+  };
+  $('modalCancel').onclick = close;
+  $('modalOk').onclick = () => { close(); onOk(); };
+  $('modalOk').focus();
+}
+$('modalCancel').addEventListener('click', () => $('modal').hidden = true);
+
+async function doRemoveKeys() {
+  const btn = $('btnRemove');
+  if (btn.classList.contains('busy')) return;
+  if (!requirePass()) return;
+
+  const kho = document.querySelector('input[name="khoRemove"]:checked').value;
+  const count = parseInt($('removeCount').value, 10);
+
+  if (!Number.isFinite(count) || count <= 0) {
+    toast('Nhập số lượng key cần xóa!', 'err');
+    $('removeCount').focus();
+    return;
+  }
+
+  openModal(
+    'Xác nhận xóa key',
+    `Bạn sắp xóa <b>${count}</b> key <b>gần nhất</b> khỏi kho <b>${KHO_NAME[kho]}</b>.<br>Thao tác này không hoàn tác được.`,
+    async () => {
+      busy(btn, true);
+      try {
+        const data = await api(ENDPOINTS.removeRecent, {
+          method: 'POST',
+          body: { pass: adminPass, count, type: kho }
+        });
+        const ok = !!(data && data.success);
+        const msg = (data && data.message) || (ok ? 'Đã xóa key' : 'Không xóa được key');
+        toast(msg, ok ? 'ok' : 'err');
+        addLog(`Xóa ${count} key gần nhất của ${KHO_NAME[kho]} → ${msg}`, ok ? 'ok' : 'err');
+        if (ok) {
+          $('removeCount').value = '';
+          loadStats(true);
         }
+      } catch (err) {
+        const m = explainError(err);
+        toast(m, 'err');
+        addLog(`Xóa key ${KHO_NAME[kho]} thất bại → ${m}`, 'err');
+      } finally {
+        busy(btn, false);
+      }
+    }
+  );
+}
+$('btnRemove').addEventListener('click', doRemoveKeys);
 
-        async function addKeys(type) {
-            const pass = document.getElementById('adminPass').value;
-            const rawText = document.getElementById('keyInput').value;
-            const keys = rawText.split('\n').map(k => k.trim()).filter(k => k.length > 0);
+/* ---------- log ---------- */
+$('btnClearLog').addEventListener('click', () => {
+  logEntries = [];
+  renderLog();
+});
 
-            if (!pass) return alert("Vui lòng nhập mật khẩu admin!");
-            if (keys.length === 0) return alert("Vui lòng nhập ít nhất một dòng key!");
-
-            const endpoint = addEndpoints[type] || addEndpoints.phantom;
-
-            try {
-                const res = await fetch(`${BACKEND_URL}${endpoint}`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ pass, keys })
-                });
-                const data = await res.json();
-                alert(data.message || 'Có lỗi xảy ra, vui lòng thử lại!');
-                if (data.success) {
-                    document.getElementById('keyInput').value = '';
-                    loadStats();
-                }
-            } catch (e) {
-                alert("Lỗi kết nối tới máy chủ!");
-            }
-        }
-
-        async function createPointKeys() {
-            const pass = document.getElementById('adminPass').value;
-            const points = parseInt(document.getElementById('pointAmountInput').value, 10);
-            const count = parseInt(document.getElementById('pointKeyCountInput').value, 10) || 1;
-            const rawText = document.getElementById('keyInput').value;
-            const customKeys = rawText.split('\n').map(k => k.trim()).filter(k => k.length > 0);
-
-            if (!pass) return alert("Vui lòng nhập mật khẩu admin!");
-            if (isNaN(points) || points <= 0) return alert("Vui lòng nhập số point lớn hơn 0!");
-
-            const payload = { pass, points, count };
-            if (customKeys.length > 0) {
-                payload.customKeys = customKeys;
-            }
-
-            try {
-                const res = await fetch(`${BACKEND_URL}/api/admin/create-shader-keys`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
-                });
-                const data = await res.json();
-                alert(data.message || 'Có lỗi xảy ra, vui lòng thử lại!');
-                if (data.success) {
-                    latestCreatedPointKeys = data.keys || [];
-                    const box = document.getElementById('pointKeyResult');
-                    box.style.display = 'block';
-                    box.textContent = `Key (${points} point/key):
-${latestCreatedPointKeys.join('\n')}`;
-                    if (customKeys.length > 0) {
-                        document.getElementById('keyInput').value = '';
-                    }
-                    loadStats();
-                }
-            } catch (e) {
-                alert("Lỗi kết nối tới máy chủ!");
-            }
-        }
-
-        function copyText(text) {
-            if (navigator.clipboard && window.isSecureContext) {
-                return navigator.clipboard.writeText(text);
-            }
-            return new Promise((resolve, reject) => {
-                const ta = document.createElement('textarea');
-                ta.value = text;
-                ta.style.position = 'fixed';
-                ta.style.opacity = '0';
-                document.body.appendChild(ta);
-                ta.select();
-                try { document.execCommand('copy') ? resolve() : reject(); }
-                catch (e) { reject(e); }
-                finally { document.body.removeChild(ta); }
-            });
-        }
-
-        function copyPointKeys() {
-            if (!latestCreatedPointKeys.length) {
-                return alert("Chưa có key point nào được tạo để sao chép!");
-            }
-            copyText(latestCreatedPointKeys.join('\n'))
-                .then(() => alert(`Đã sao chép ${latestCreatedPointKeys.length} key point!`))
-                .catch(() => {
-                    const box = document.getElementById('pointKeyResult');
-                    box.style.display = 'block';
-                    box.textContent = latestCreatedPointKeys.join('\n');
-                    alert("Trình duyệt chặn sao chép tự động. Key đã hiện bên dưới, bạn bôi đen và copy tay nhé!");
-                });
-        }
-
-        async function removeRecentKeys(type) {
-            const pass = document.getElementById('adminPass').value;
-            const count = document.getElementById('removeCountInput').value;
-
-            if (!pass) return alert("Vui lòng nhập mật khẩu admin!");
-            if (!count || count <= 0) return alert("Vui lòng nhập số lượng key cần xóa chính xác!");
-
-            if (!confirm(`Bạn có chắc chắn muốn xóa ${count} key được nạp gần nhất của kho này không?`)) return;
-
-            try {
-                const res = await fetch(`${BACKEND_URL}/api/admin/remove-recent-keys`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ pass, count, type })
-                });
-                const data = await res.json();
-                alert(data.message || 'Có lỗi xảy ra, vui lòng thử lại!');
-                if (data.success) {
-                    document.getElementById('removeCountInput').value = '';
-                    loadStats();
-                }
-            } catch (e) {
-                alert("Lỗi kết nối tới máy chủ!");
-            }
-        }
-
-        loadStats();
-    </script>
+/* ---------- init ---------- */
+(function init() {
+  setAddLabel();
+  renderLog();
+  if (adminPass) applyPass();
+  loadStats();
+})();
+</script>
 </body>
 </html>
